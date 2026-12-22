@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal to Web"
+  short_description: "Build and test Unreal games for WebGPU"
+  default_prompt: "Use $unreal-to-web to check this Unreal project, build and test it in a browser, and prepare a static release without publishing."
