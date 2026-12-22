@@ -1,16 +1,41 @@
 # Unreal to Web
 
-A Codex skill for turning a compatible Unreal source project into a client-rendered web build. Unreal's own toolchain compiles the game code to WebAssembly and cooks its assets. The browser renders with WebGPU.
+A Claude Code and Codex skill for turning a compatible Unreal source project into a client-rendered web build. Unreal's own toolchain compiles the game code to WebAssembly and cooks its assets. The browser renders with WebGPU.
 
 ## Install
 
-[Download the skill ZIP](https://github.com/koumpas/unreal-to-web/releases/latest/download/unreal-to-web.zip) or copy [the skill folder](skills/unreal-to-web/) from this repository. Review the scripts before running them. Place the `unreal-to-web` folder into the project's .agents/skills/ directory or your home directory's .agents/skills/ directory. The path must end in .agents/skills/unreal-to-web/SKILL.md. Open the project in Codex.
+[Download the skill ZIP](https://github.com/koumpas/unreal-to-web/releases/latest/download/unreal-to-web.zip) or copy [the skill folder](skills/unreal-to-web/). Review the scripts first. Keep the entire folder together.
+
+| Agent | Place the folder here, relative to your project or home directory | Invoke |
+|---|---|---|
+| Claude Code | `.claude/skills/unreal-to-web/` | `/unreal-to-web` |
+| Codex | `.agents/skills/unreal-to-web/` | `$unreal-to-web` |
+
+The folder should directly contain `SKILL.md`. Both agents use the same instructions and Python scripts. Open a new session in the Unreal project after installation.
+
+### Optional Claude Code subagent
+
+To delegate work, copy [agents/unreal-web-porter.md](skills/unreal-to-web/agents/unreal-web-porter.md) into `.claude/agents/` at the same project or home level. Keep the skill installed too. Ask Claude to use the `unreal-web-porter` subagent. It preloads the shared skill. The slash command works without this extra step.
+
+`agents/openai.yaml` supplies Codex UI metadata. Claude Code discovers the skill through `SKILL.md` and reads subagent definitions from its own agents directory.
 
 ## Try it
 
-> Use `$unreal-to-web` on my .uproject. Check my engine, SDK and plugins. If compatible, work in a separate copy, build the full game, test it in Chrome and prepare a static release. Keep it local.
+**Claude Code**
 
-For inspection only, end the prompt with “Report blockers only. Don't modify or build anything.”
+```text
+/unreal-to-web Check this project, then build and test the full game in Chrome from a separate copy. Keep it local.
+```
+
+**Codex**
+
+```text
+Use $unreal-to-web to check this project, then build and test the full game in Chrome from a separate copy. Keep it local.
+```
+
+For a read-only check, ask for inspection and blockers only.
+
+[Claude Code skills](https://code.claude.com/docs/en/skills) · [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
 
 ## Prerequisites and limits
 
